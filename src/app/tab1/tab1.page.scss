@@ -1,0 +1,94 @@
+.summary-card {
+  margin: 0 0 20px 0;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+  ion-card-subtitle {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+  }
+
+  ion-card-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-box {
+  background: var(--ion-color-light);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+
+  .stat-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--ion-color-medium);
+  }
+}
+
+.start-workout-btn {
+  --border-radius: 12px;
+  font-weight: 600;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0;
+  }
+}
+
+.workout-list {
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workout-item {
+  --background: var(--ion-color-light);
+  --border-radius: 14px;
+  --padding-start: 14px;
+  --padding-end: 12px;
+
+  .workout-icon {
+    font-size: 1.4rem;
+    color: var(--ion-color-primary);
+    margin-right: 12px;
+  }
+
+  h3 {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 0 0 2px 0;
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}

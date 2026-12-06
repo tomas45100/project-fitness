@@ -1,15 +1,92 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Tab 2 </ion-title>
+    <ion-title> Trenink </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="ion-padding">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
+      <ion-title size="large">Trenink</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-segment [(ngModel)]="mode" class="mode-segment">
+    <ion-segment-button value="live">
+      <ion-label>Živé měření</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="manual">
+      <ion-label>Ruční zadání</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  @if (mode === 'live') {
+  <ion-card class="tracker-card">
+    <ion-card-header>
+      <ion-card-subtitle>Venkovní aktivity</ion-card-subtitle>
+      <ion-card-title class="timer-display">{{formattedTime}}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="live-stats">
+        <div class="stat">
+          <span class="value">{{distanceKm}}</span>
+          <span class="label">Vzdálenost (km)</span>
+        </div>
+        <div class="stat">
+          <span class="value">{{estimatedCalories}}</span>
+          <span class="label">Odhadované spálené kalorie</span>
+        </div>
+      </div>
+
+      <div class="action-button">
+        @if (!isRunning) {
+        <ion-button expand="block" color="success" (click)="startTimer()"><ion-icon slot="start"
+            name="play-outline"></ion-icon>Spustit měření</ion-button>
+        } @else {
+        <ion-button expand="block" color="warning" (click)="pauseTimer()"><ion-icon slot="start"
+            name="pause-outline"></ion-icon>Pozastavit měření</ion-button>
+        }
+        @if (seconds > 0) {
+        <ion-button expand="block" color="primary" (click)="saveLiveWorkout()"><ion-icon slot="start"
+            name="checkmark-outline"></ion-icon>Ukočit a uložit</ion-button>
+        }
+      </div>
+    </ion-card-content>
+  </ion-card>
+  }
+
+  @if (mode === 'manual') {
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title>Nový záznam</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list lines="full">
+        <ion-item>
+          <ion-input label="Název Tréninku" labelPlacement="stacked" placeholder="Zadejte název tréninku" [(ngModel)]="manualTitle"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-select placeholder="Typ aktivity" labelPlacement="stacked" [(ngModel)]="manualType">
+            <ion-select-option value="barbell-outline">Posilovna</ion-select-option>
+            <ion-select-option value="walk-outline">Chůze / Běh</ion-select-option>
+            <ion-select-option value="fitness-outline">Kardio / Mobilita</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-input type="number" [(ngModel)]="manualMinutes" label="Délka (minuty)" labelPlacement="stacked" placeholder="45"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input type="number" [(ngModel)]="manualCalories" label="Spálené kalorie (kcal)" labelPlacement="stacked" placeholder="300"></ion-input>
+        </ion-item>
+        <ion-button expand="block" class="save-btn" [disabled]="!manualTitle || !manualMinutes" (click)="saveManualWorkout()">Uložit trénink</ion-button>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+  }
+
+  <ion-toast [isOpen]="isToastOpen" message="Trénink byl úspěšně uložen" [duration]="2000" (didDismiss)="isToastOpen = false"></ion-toast>
 </ion-content>

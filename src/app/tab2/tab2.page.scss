@@ -1,0 +1,56 @@
+.mode-segment {
+  margin-bottom: 16px;
+}
+
+.tracker-card,
+.form-card {
+  margin: 0;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.timer-display {
+  font-size: 2.6rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+
+  .stat {
+    background: var(--ion-color-light);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+
+    .value {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      color: var(--ion-color-medium);
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.save-btn {
+  margin-top: 18px;
+  --border-radius: 12px;
+  font-weight: 600;
+}

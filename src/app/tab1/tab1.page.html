@@ -15,13 +15,13 @@
   <ion-card class="summary-card">
     <ion-card-header>
       <ion-card-subtitle>Dnešní aktivita</ion-card-subtitle>
-      <ion-card-title>{{ caloriesBurned }} / {{ caloriesGoal }} kcal</ion-card-title>
+      <ion-card-title>{{ workoutService.totalCaloriesBurned() }} / {{ caloriesGoal }} kcal</ion-card-title>
     </ion-card-header>
 
     <ion-card-content>
       <div class="stats-row">
         <div class="stat-box">
-          <span class="stat-value">{{ activeMinutes }} min</span>
+          <span class="stat-value">{{ workoutService.totalMinutes() }} min</span>
           <span class="stat-label">Pohyb</span>
         </div>
         <div class="stat-box">
@@ -49,7 +49,7 @@
   </div>
 
   <ion-list lines="none" class="workout-list">
-    @for (workout of recentWorkouts; track workout.id) {
+    @for (workout of workoutService.workouts(); track workout.id) {
       <ion-item
         button
         detail="true"

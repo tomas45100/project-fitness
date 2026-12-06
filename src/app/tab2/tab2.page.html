@@ -24,13 +24,13 @@
   <ion-card class="tracker-card">
     <ion-card-header>
       <ion-card-subtitle>Venkovní aktivity</ion-card-subtitle>
-      <ion-card-title class="timer-display">{{formattedTime}}</ion-card-title>
+      <ion-card-title class="timer-display">{{formattedTime()}}</ion-card-title>
     </ion-card-header>
 
     <ion-card-content>
       <div class="live-stats">
         <div class="stat">
-          <span class="value">{{distanceKm}}</span>
+          <span class="value">{{distanceKm()}}</span>
           <span class="label">Vzdálenost (km)</span>
         </div>
         <div class="stat">
@@ -40,14 +40,14 @@
       </div>
 
       <div class="action-button">
-        @if (!isRunning) {
+        @if (!isRunning()) {
         <ion-button expand="block" color="success" (click)="startTimer()"><ion-icon slot="start"
             name="play-outline"></ion-icon>Spustit měření</ion-button>
         } @else {
         <ion-button expand="block" color="warning" (click)="pauseTimer()"><ion-icon slot="start"
             name="pause-outline"></ion-icon>Pozastavit měření</ion-button>
         }
-        @if (seconds > 0) {
+        @if (seconds() > 0) {
         <ion-button expand="block" color="primary" (click)="saveLiveWorkout()"><ion-icon slot="start"
             name="checkmark-outline"></ion-icon>Ukočit a uložit</ion-button>
         }

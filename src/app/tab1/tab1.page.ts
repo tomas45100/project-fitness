@@ -24,12 +24,7 @@ import {
   fitnessOutline,
 } from 'ionicons/icons';
 
-interface WorkoutItem {
-  id: number;
-  title: string;
-  meta: string;
-  icon: string;
-}
+import { WorkoutService, type WorkoutRecord } from '../services/workout';
 
 @Component({
   selector: 'app-tab1',
@@ -55,32 +50,10 @@ interface WorkoutItem {
 })
 export class Tab1Page {
   private readonly router = inject(Router);
+  readonly workoutService = inject(WorkoutService);
 
-  caloriesBurned = 420;
   caloriesGoal = 600;
-  activeMinutes = 45;
   steps = 6840;
-
-  recentWorkouts: WorkoutItem[] = [
-    {
-      id: 1,
-      title: 'Silový trénink – Vrch těla',
-      meta: 'Dnes · 50 min · 310 kcal',
-      icon: 'barbell-outline',
-    },
-    {
-      id: 2,
-      title: 'Ranní běh v parku',
-      meta: 'Včera · 32 min · 295 kcal',
-      icon: 'walk-outline',
-    },
-    {
-      id: 3,
-      title: 'Core & mobilita',
-      meta: 'Předevčírem · 20 min · 140 kcal',
-      icon: 'fitness-outline',
-    },
-  ];
 
   constructor() {
     addIcons({
@@ -96,7 +69,7 @@ export class Tab1Page {
     this.router.navigateByUrl('/tabs/tab2');
   }
 
-  openWorkoutDetail(workout: WorkoutItem): void {
+  openWorkoutDetail(workout: WorkoutRecord): void {
     console.log('Vybraný trénink:', workout);
   }
 

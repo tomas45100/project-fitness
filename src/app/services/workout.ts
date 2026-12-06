@@ -12,6 +12,8 @@ export interface WorkoutRecord {
 }
 
 const STORAGE_KEY = 'workouts_v1';
+const GOAL_KEY = 'calories_goal_v1';
+const DEFAULT_GOAL = 600;
 
 const DEFAULT_WORKOUTS: WorkoutRecord[] = [
   {
@@ -48,12 +50,33 @@ const DEFAULT_WORKOUTS: WorkoutRecord[] = [
 })
 export class WorkoutService {
     private readonly workoutsSignal = signal<WorkoutRecord[]>([]);
+    private readonly caloriesGoalSignal = signal<number>(DEFAULT_GOAL);
+
     readonly workouts = this.workoutsSignal.asReadonly();
+    readonly caloriesGoal = this.caloriesGoalSignal.asReadonly();
+    readonly totalWorkouts = computed(() => this.workoutsSignal().length);
+
     readonly totalCaloriesBurned = computed(() => this.workoutsSignal().reduce((sum, workout) => sum + workout.calories, 0));
     readonly totalMinutes = computed(() => this.workoutsSignal().reduce((sum, workout) => sum + workout.minutes, 0));
 
+    readonly averageCaloriesPerWorkout = computed(() => {
+        const workouts = this.workoutsSignal().length;
+        if (workouts === 0) return 0;
+        return Math.round(this.totalCaloriesBurned() / workouts);
+    });
+
+    readonly goalProgress = computed(() => {
+        const goal = this.caloriesGoalSignal();
+        if (goal <= 0) return 0;
+        return Math.min(1, this.totalCaloriesBurned() / goal);
+    });
+
     constructor() {
-        this.loadWorkouts();
+        void this.loadInitialData();
+    }
+
+    async loadInitialData(): Promise<void> {
+        await Promise.all([this.loadWorkouts(), this.loadCaloriesGoal()]);
     }
 
     private async loadWorkouts(): Promise<void> {
@@ -98,5 +121,21 @@ export class WorkoutService {
         } catch (error) {
             console.error('Error saving workouts to storage:', error);
         }
+    }
+
+    async loadCaloriesGoal(): Promise<void> {
+        const { value } = await Preferences.get({ key: GOAL_KEY });
+        const parsedGoal = Number(value);
+        if (value && Number.isFinite(parsedGoal) && parsedGoal > 0) {
+            this.caloriesGoalSignal.set(Math.round(parsedGoal));
+        } else {
+            this.caloriesGoalSignal.set(DEFAULT_GOAL);
+        }
+    }
+
+    async setCaloriesGoal(goal: number): Promise<void> {
+        const cleanGoal = Math.max(50, Math.round(goal));
+        this.caloriesGoalSignal.set(cleanGoal);
+        await Preferences.set({ key: GOAL_KEY, value: String(cleanGoal) });
     }
 }

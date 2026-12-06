@@ -92,3 +92,14 @@
     margin: 0;
   }
 }
+.detail-card,
+.empty-card {
+  margin: 0;
+  border-radius: 16px;
+}
+
+.delete-workout-btn {
+  margin-top: 16px;
+  --border-radius: 12px;
+  font-weight: 600;
+}

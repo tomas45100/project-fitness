@@ -1,20 +1,66 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> O aplikaci </ion-title>
+    <ion-title> Statistiky </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="ion-padding">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">O aplikaci</ion-title>
+      <ion-title size="large">Statistiky</ion-title>
     </ion-toolbar>
   </ion-header>
-  <div>
-    <section>
-      <h2>O aplikaci</h2>
-      <p>Autor: Tomáš Přikryl</p>
-      <p>AP5PM 2026 – Fitness</p>
-    </section>
+  <ion-card class="stats-card">
+    <ion-card-header>
+      <ion-card-subtitle>Plnění cíle</ion-card-subtitle>
+      <ion-card-title>{{ workoutService.totalCaloriesBurned() }} // {{ workoutService.caloriesGoal() }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-progress-bar value="{{ workoutService.goalProgress() }}"></ion-progress-bar>
+      <p>Splněno {{ (workoutService.goalProgress() * 100) | number:'1.0-0' }}% denního cíle</p>
+    </ion-card-content>
+  </ion-card>
+  <div class="metrics-grid">
+    <ion-card class="metric-card">
+      <ion-card-content>
+        <ion-icon name="flame-outline" class="metric-icon"></ion-icon>
+        <div class="metric-value">{{ workoutService.totalCaloriesBurned() }}</div>
+        <div class="metric-label">Spálené kalorie</div>
+      </ion-card-content>
+    </ion-card>
+    <ion-card class="metric-card">
+      <ion-card-content>
+        <ion-icon name="barbell-outline" class="metric-icon"></ion-icon>
+        <div class="metric-value">{{ workoutService.totalWorkouts() }}</div>
+        <div class="metric-label">Celkový počet tréninků</div>
+      </ion-card-content>
+    </ion-card>
+    <ion-card class="metric-card">
+      <ion-card-content>
+        <ion-icon name="trending-up-outline" class="metric-icon"></ion-icon>
+        <div class="metric-value">{{ workoutService.averageCaloriesPerWorkout() }}</div>
+        <div class="metric-label">Průměrně spáleno</div>
+      </ion-card-content>
+    </ion-card>
   </div>
+
+  <ion-card class="goal-card">
+    <ion-card-header>
+      <ion-card-title>Denní cíl kalorií</ion-card-title>
+      <ion-card-subtitle>Upravte cílovou hodnotu (min. 50 kcal)</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item lines="full" class="goal-input-item">
+        <ion-input type="number" [(ngModel)]="goalInput" label="Cíl" labelPlacement="stacked" min="50" step="50"></ion-input>
+      </ion-item>
+      <ion-button expand="block" class="save-goal-button" [disabled]="!goalInput || goalInput < 50" (click)="saveGoal()">Uložit cíl</ion-button>
+    </ion-card-content>
+  </ion-card>
+  <ion-toast
+    [isOpen]="isToastOpen"
+    message="Cíl byl úspěšně uložen!"
+    duration="1800"
+    color="success"
+    (didDismiss)="isToastOpen = false">
+  </ion-toast>
 </ion-content>

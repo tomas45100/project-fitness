@@ -1,2 +1,45 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  /* Hlavní oranžová barva (tlačítka, aktivní tab, ikony, progress bar) */
+  --ion-color-primary: #ff6a00;
+  --ion-color-primary-rgb: 255, 106, 0;
+  --ion-color-primary-contrast: #0b0b0c;
+  --ion-color-primary-contrast-rgb: 11, 11, 12;
+  --ion-color-primary-shade: #e05d00;
+  --ion-color-primary-tint: #ff791a;
+
+  /* Doplňková oranžová / jantarová */
+  --ion-color-secondary: #ff8c24;
+  --ion-color-secondary-rgb: 255, 140, 36;
+  --ion-color-secondary-contrast: #0b0b0c;
+  --ion-color-secondary-contrast-rgb: 11, 11, 12;
+  --ion-color-secondary-shade: #e07b20;
+  --ion-color-secondary-tint: #ff983a;
+
+  /* Černé a tmavě uhlové plochy */
+  --ion-background-color: #09090b;
+  --ion-background-color-rgb: 9, 9, 11;
+
+  --ion-text-color: #f4f4f5;
+  --ion-text-color-rgb: 244, 244, 245;
+
+  --ion-toolbar-background: #0e0e11;
+  --ion-toolbar-color: #ffffff;
+
+  --ion-tab-bar-background: #0e0e11;
+  --ion-tab-bar-color: #8e8e98;
+  --ion-tab-bar-color-selected: #ff6a00;
+
+  --ion-card-background: #141418;
+  --ion-item-background: #141418;
+
+  /* V tvých kartách/stat-boxech používáš --ion-color-light */
+  --ion-color-light: #1c1c22;
+  --ion-color-light-rgb: 28, 28, 34;
+  --ion-color-light-contrast: #f4f4f5;
+  --ion-color-light-contrast-rgb: 244, 244, 245;
+  --ion-color-light-shade: #18181d;
+  --ion-color-light-tint: #27272e;
+
+  --ion-color-medium: #a1a1aa;
+  --ion-color-dark: #ffffff;
+}

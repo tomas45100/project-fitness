@@ -60,6 +60,7 @@ import { WorkoutService } from '../services/workout';
 export class Tab2Page implements OnDestroy {
   private readonly workoutService = inject(WorkoutService);
   mode: 'live' | 'manual' = 'live';
+  toastMessage = signal('Trénink byl úspěšně uložen!');
   isToastOpen = false;
   readonly isRunning = signal(false);
   readonly seconds = signal(0);
